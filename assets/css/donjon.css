@@ -1,0 +1,62 @@
+/* Pages de donjon (baleine.html, vortex.html): une ligne par monstre (portrait, consigne, sorts), puis le boss */
+.dj-heading { margin: 0 0 0.9rem; font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
+
+.dj-mobs { display: grid; gap: 0.75rem; }
+.dj-mob {
+  display: grid; gap: 1rem; padding: 1.1rem 1.25rem;
+  border: 1px solid rgb(var(--c-line)); border-radius: 0.5rem; background: rgb(var(--c-panel));
+}
+.dj-id { display: flex; align-items: center; gap: 0.9rem; }
+.dj-portrait { width: 4rem; height: 4rem; flex: none; object-fit: contain; }
+.dj-name { margin: 0; font-size: 1rem; font-weight: 600; }
+
+.dj-hold { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.dj-line { margin: 0.45rem 0 0; font-size: 0.84rem; line-height: 1.5; color: rgb(var(--c-ink) / 0.9); }
+.dj-line span { margin-right: 0.5rem; font-weight: 600; }
+.dj-line.is-danger span { color: rgb(var(--c-danger)); }
+.dj-line.is-accent span { color: rgb(var(--c-accent)); }
+.dj-tip { margin: 0.7rem 0 0; font-size: 0.82rem; line-height: 1.55; color: rgb(var(--c-muted)); text-wrap: pretty; }
+
+.dj-spells { display: grid; align-content: start; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
+.dj-spell { display: flex; align-items: center; gap: 0.6rem; }
+.dj-spell-ic { width: 2rem; height: 2rem; flex: none; border-radius: 5px; box-shadow: 0 0 0 1px rgb(var(--c-line)); }
+.dj-spell strong { display: block; font-size: 0.84rem; font-weight: 600; }
+.dj-spell small { display: block; font-size: 0.74rem; font-weight: 400; line-height: 1.4; color: rgb(var(--c-muted)); }
+.dj-spell-text { margin: 0.25rem 0 0 2.6rem; font-size: 0.82rem; font-weight: 400; line-height: 1.45; color: rgb(var(--c-ink) / 0.9); }
+
+@media (min-width: 860px) {
+  .dj-mob { grid-template-columns: 8.5rem minmax(0, 1fr) 18.5rem; gap: 1.5rem; }
+  .dj-id { flex-direction: column; justify-content: center; gap: 0.5rem; text-align: center; }
+  .dj-portrait { width: 6rem; height: 6rem; }
+  .dj-spells { padding-left: 1.5rem; border-left: 1px solid rgb(var(--c-line)); }
+}
+
+/* Protozorreur */
+#dj-boss-reset .dj-line { margin-top: 1rem; }
+.dj-boss { display: grid; gap: 1.25rem; padding: 1.25rem; border: 1px solid rgb(var(--c-line)); border-radius: 0.5rem; background: rgb(var(--c-panel)); }
+.dj-boss-top { display: grid; gap: 1.25rem; }
+.dj-boss-img { display: block; width: 9rem; height: 9rem; margin: 0 auto; object-fit: contain; }
+.dj-steps { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.dj-steps li { position: relative; padding-left: 2rem; font-size: 0.9rem; line-height: 1.5; counter-increment: step; }
+.dj-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.4rem; height: 1.4rem;
+  border: 1px solid rgb(var(--c-accent)); border-radius: 50%; color: rgb(var(--c-accent)); font-size: 0.72rem; font-weight: 700;
+}
+@media (min-width: 860px) {
+  .dj-boss-top { grid-template-columns: 13rem minmax(0, 1fr); align-items: center; }
+  .dj-boss-img { width: 11.25rem; height: 11.25rem; }
+}
+
+.dj-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.dj-table th, .dj-table td { padding: 0.8rem 1rem 0.8rem 0; border-top: 1px solid rgb(var(--c-line)); text-align: left; vertical-align: top; }
+.dj-table thead th { padding: 0 1rem 0.5rem 0; border-top: 0; font-size: 0.75rem; font-weight: 600; color: rgb(var(--c-muted)); }
+.dj-table tbody th { width: 40%; }
+.dj-table td { line-height: 1.5; }
+@media (max-width: 640px) {
+  .dj-table thead { display: none; }
+  .dj-table, .dj-table tbody, .dj-table tr, .dj-table th, .dj-table td { display: block; width: auto !important; }
+  .dj-table tr { padding: 0.9rem 0; border-top: 1px solid rgb(var(--c-line)); }
+  .dj-table th, .dj-table td { padding: 0; border: 0; }
+  .dj-table td { margin: 0.45rem 0 0 2.6rem; }
+  .dj-table td::before { content: attr(data-label); display: block; font-size: 0.74rem; color: rgb(var(--c-muted)); }
+}

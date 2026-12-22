@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Œil de Vortex - Tnul.Songes</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/ui/logo.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/ui/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/donjon.css" />
+  <link rel="stylesheet" href="assets/css/vortex.css" />
+</head>
+<body class="flex min-h-screen flex-col text-[14px] text-ink">
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <header class="site-header border-b border-line">
+    <div class="mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between gap-5 px-4">
+      <a href="./" class="flex items-center gap-3 text-ink no-underline outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" aria-label="Tnul.Songes, accueil">
+        <span class="flex size-8 items-center justify-center rounded-md border border-line text-accent"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 19 6-6" /><path d="M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5" /><path d="m14.828 6.172 2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0 01-.586 1.414l-2.586 2.586" /><path d="m16 16 4 4" /><path d="m19 21 2-2" /><path d="m5 14 4 4" /><path d="m5 21-2-2" /><path d="M7.5 16.5 4 20" /></svg></span>
+        <span class="text-lg font-semibold">Tnul<span class="text-accent">.</span>Songes</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation"></nav>
+      <script src="assets/js/lib/nav.js"></script>
+    </div>
+  
+  </header>
+
+  <main class="mx-auto grid w-full max-w-[1120px] flex-1 content-start gap-8 px-4 pb-14 pt-8">
+    <header class="page-hero">
+      <div>
+        <p class="page-hero-trail"><a href="tactiques.html">Combats tactiques</a> <span class="sep">/</span> <span class="here">Donjon de Xélorium, niveau 200</span></p>
+        <h1 class="page-hero-title">Œil de Vortex <em>· les 12 heures</em></h1>
+        <p class="page-hero-lead">Chaque monstre tué revient. Pour qu'il reste mort, il faut le tuer une deuxième fois à la même heure. Le Vortex n'est attaquable qu'une fois tous les autres éliminés.</p>
+      </div>
+      <dl class="page-hero-facts">
+        <div><dt>Vagues</dt><dd>5</dd></div>
+        <div><dt>Heures</dt><dd>12</dd></div>
+      </dl>
+    </header>
+
+    <section class="setup-strip" aria-labelledby="vx-rule">
+      <h2 class="setup-title" id="vx-rule">Tuer, puis retuer</h2>
+      <ol class="setup-steps">
+        <li>L'Auroraire indique l'heure. Elle avance d'une heure au début du tour de chaque perso.</li>
+        <li>Un monstre tué ressuscite au tour du Vortex, avec 20 à 30% de ses PV et 1 PM en moins.</li>
+        <li>Il revient avec le bonus de l'heure où il est mort. Le Vortex prend le même.</li>
+        <li>Retuez-le à cette heure-là : il ne joue plus du combat.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="vx-plan-title">
+      <h2 class="dj-heading" id="vx-plan-title">Qui joue à quelle heure</h2>
+      <div class="vx-panel">
+        <div class="vx-controls">
+          <div class="vx-control"><span id="vx-players-label">Joueurs</span><div class="vx-group" id="vx-players" role="group" aria-labelledby="vx-players-label"></div></div>
+          <div class="vx-control"><span>Heures en plus</span>
+            <div class="vx-group">
+              <button type="button" class="vx-step" id="vx-shift-less" aria-label="Une heure de moins">−</button>
+              <output class="vx-shift" id="vx-shift" aria-live="polite">+0</output>
+              <button type="button" class="vx-step" id="vx-shift-more" aria-label="Une heure de plus">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="vx-hours" id="vx-hours"></div>
+        <p class="vx-legend"><b>En rouge</b>, les heures à éviter pour un kill : le monstre et le Vortex y gagnent en résistance.</p>
+        <div>
+          <p class="vx-picked" id="vx-picked" role="status"></p>
+          <p class="vx-period" id="vx-period"></p>
+        </div>
+        <div class="vx-plan-wrap">
+          <table class="vx-plan" aria-labelledby="vx-plan-title">
+            <thead id="vx-plan-head"></thead>
+            <tbody id="vx-plan-body"></tbody>
+          </table>
+        </div>
+        <ul class="vx-tips">
+          <li>Marcher sur le glyphe bleu d'un monstre fait avancer l'heure de 1 et vous échange de place avec lui. Ajoutez-la dans « Heures en plus ».</li>
+          <li>Taper l'Auroraire téléporte l'attaquant de l'autre côté d'elle. L'heure avance si ça l'échange de place avec un allié.</li>
+          <li>Les monstres ressuscitent autour du Vortex. Un gros sort de zone juste après son tour peut les tuer avant qu'ils rejouent.</li>
+          <li>Quand l'équipe a tué au moins une fois à chacune des 12 heures, elle subit 25% de dégâts en moins.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="vx-waves-title">
+      <h2 class="dj-heading" id="vx-waves-title">Les 5 vagues</h2>
+      <ol class="vx-waves" id="vx-waves"></ol>
+      <p class="vx-note">Une vague arrive plus tôt si la précédente est éliminée. Composition selon le nombre de joueurs, d'après <a href="https://dofus.jeuxonline.info/article/13603/donjon-vortex" target="_blank" rel="noopener noreferrer">JeuxOnLine</a> (2019).</p>
+    </section>
+
+    <section aria-labelledby="dj-mobs-title">
+      <h2 class="dj-heading" id="dj-mobs-title">Les monstres</h2>
+      <div class="dj-mobs" id="dj-mobs"></div>
+    </section>
+
+    <section aria-labelledby="dj-boss-title">
+      <h2 class="dj-heading" id="dj-boss-title">Finir le Vortex</h2>
+      <div class="dj-boss">
+        <div class="dj-boss-top">
+          <div id="dj-boss-portrait"></div>
+          <ul class="vx-tips is-single" id="dj-boss-steps"></ul>
+        </div>
+        <table class="dj-table">
+          <thead><tr><th scope="col">Sort</th><th scope="col">Tant qu'il est invulnérable</th><th scope="col">Quand il est attaquable</th></tr></thead>
+          <tbody id="dj-boss-spells"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line">
+    <div class="mx-auto flex w-full max-w-[1120px] flex-col justify-between gap-3 px-4 py-6 text-[11px] text-muted sm:flex-row">
+      <p class="m-0"><span class="font-medium text-ink">Tnul.Songes</span><span class="mx-3">·</span>Va falloir s'améliorer..</p>
+      <p class="m-0">Données : <a class="text-accent underline underline-offset-2" href="https://dofusdb.fr/fr/database/monster/3835" target="_blank" rel="noopener noreferrer">DofusDB</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/lib/background.js" defer></script>
+  <script src="assets/js/lib/donjon.js" defer></script>
+  <script src="assets/js/vortex.js" defer></script>
+</body>
+</html>
