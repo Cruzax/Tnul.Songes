@@ -32,7 +32,7 @@
     {
       title: "Atelier",
       links: [
-        { href: "classes.html", label: "Grimoire", hint: "Sorts, combos et mémo des 19 classes", icon: "book" },
+        { href: "classes.html", label: "Grimoire", hint: "Sorts, combos et mémo des 20 classes", icon: "book" },
         { href: "palette/", label: "Skinoskope", hint: "Couleurs et apparences de skins", icon: "palette" },
         { href: "alignement.html", label: "Alignements", hint: "Bonta contre Brâkmar, les 100 quêtes", icon: "scales" },
       ],

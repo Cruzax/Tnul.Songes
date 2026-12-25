@@ -13,7 +13,7 @@
     ["roublard", "Roublard", "Artificier"], ["zobal", "Zobal", "Porteur de masques"],
     ["steamer", "Steamer", "Ingénieur des tourelles"], ["eliotrope", "Éliotrope", "Maître des portails"],
     ["huppermage", "Huppermage", "Mage élémentaliste"], ["ouginak", "Ouginak", "Chasseur enragé"],
-    ["forgelance", "Forgelance", "Lancier"],
+    ["forgelance", "Forgelance", "Lancier"], ["bellaphone", "Bellaphone", "Porteur de Bellaura"],
   ];
   const EXTRAS = [["simu-eliotrope-portails", "Portails Éliotrope", "Simulateur"]];
   const all = [...CLASSES, ...EXTRAS];

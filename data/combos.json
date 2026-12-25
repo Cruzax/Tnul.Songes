@@ -1,4 +1,14 @@
 {
+  "bellaphone": [
+    { "name": "Rassembler en Terre", "tag": "Zone", "idea": "On ramène les ennemis au centre, puis on frappe toute la Bellaura. Réminiscence rend des PA au Bellaphone quand la cible est dedans.",
+      "steps": [["Inspiration", "+Puissance, Bellaura plus petite : Tertre Enseveli coûte moins"], ["Djebel", "attire vers le centre, -PA"], ["Réminiscence", "cible dans la Bellaura : +PA pour toi"], ["Tertre Enseveli", "vol Terre sur tous les ennemis dedans"], ["Réminiscence", "deuxième lancer"]] },
+    { "name": "Petite Bellaura, gros vol", "tag": "Burst", "idea": "Pyrolyse frappe plus fort quand la Bellaura est petite : on la réduit d'abord, puis on se booste sur les cibles dedans.",
+      "steps": [["Inspiration", "+Puissance et Bellaura réduite"], ["Recueillement", "soin et Bellaura encore réduite"], ["Feu Sacré", "cible dedans : +Puissance pour toi"], ["Feu Sacré", "encore +Puissance"], ["Pyrolyse", "vol Feu sur tous les ennemis dedans"], ["Pyrolyse", "deuxième lancer"]] },
+    { "name": "Grande vague", "tag": "Contrôle", "idea": "On agrandit la Bellaura, Jusant repousse tout le monde depuis le centre, puis Chant des Sirènes ramène ceux qui sont sortis.",
+      "steps": [["Expiration", "Bellaura plus grande pour le tour"], ["Jusant", "Eau sur tous les ennemis dedans, repousse"], ["Chant des Sirènes", "hors de la Bellaura : attire"], ["Chant des Sirènes", "dans la Bellaura : repousse"]] },
+    { "name": "Soutien de groupe", "tag": "Soutien", "idea": "Avec les alliés dans la Bellaura : Feu Blanc soigne deux fois et Zéphyr protège aussi le Bellaphone.",
+      "steps": [["Feu Blanc", "soin, et encore au tour suivant"], ["Feu Blanc", "deuxième allié"], ["Zéphyr", "bouclier sur l'allié et sur toi"], ["Zéphyr", "deuxième allié"], ["Chœur Cristallin", "soin de zone, plus fort par ennemi dedans"]] }
+  ],
   "cra": [
     { "name": "Érosion puis Punitive", "tag": "Burst", "idea": "On se booste, on érode et on fait monter les dommages subis avant les gros coups Terre.",
       "steps": [["Tirs Puissants", "+250 Puissance pour le tour"], ["Tir Perçant", "érode et x115% sur la prochaine attaque"], ["Flèche Punitive", "le gros coup, érode encore"], ["Œil pour Œil", "vol de vie en zone pour finir"], ["Flèche Vagabonde", "frappe Terre et recule de 3"]] },

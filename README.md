@@ -30,7 +30,7 @@ furye.html          Dofus Turquoise, Furye : planificateur de défense (façon P
 baleine.html        Ventre de la Baleine : conditions des Krobes et du Protozorreur (data/baleine.json, saisi à la main d'après DofusDB)
 vortex.html         Œil de Vortex : planning des 12 heures, vagues, monstres et boss (data/vortex.json, saisi à la main d'après DofusDB)
                     style et cartes communs aux deux donjons : assets/css/donjon.css et assets/js/lib/donjon.js
-classes.html        fiches des 19 classes : la fiche s'affiche dans une card pleine hauteur (classes.html#cra)
+classes.html        fiches des 20 classes : la fiche s'affiche dans une card pleine hauteur (classes.html#cra)
 palette/            build de Skinoskope (PaletteDofus)
 ```
 
@@ -109,6 +109,7 @@ node tools/build-domireversi.js   # régénère data/domireversi.json
 
 - `classes/` : `node tools/patch-classes.js --from ../../dofusclasse` recopie les fiches HTML de dofusclasse (jamais les PDF ni les PNG), puis les adapte au site : lien « ← Classes », police Inter, thème `assets/css/fiches.css` et bulle des sorts `assets/js/fiches.js` (un clic sur le nom d'un sort ouvre sa carte du grimoire). Sans `--from`, le script repasse juste sur les fiches déjà copiées ; on peut le lancer autant de fois qu'on veut.
 - `alignement.html` : quêtes d'alignement de Bonta et de Brâkmar comparées. `node tools/build-alignement.js` régénère `data/alignement.json` depuis DofusDB (niveau, rang, étapes, objets et métier qui les fabrique ou les récolte, combats, donjons). Les quêtes à dalles (étapes à plusieurs, classes, métiers et Ordres à amener) ne sont pas dans ces données : elles sont relevées à la main dans `data/alignement-dalles.json` (rang de la quête, nombre de joueurs, besoins, placement), d'après les guides JeuxOnline. Le résumé de l'histoire et les Ordres sont écrits directement dans la page.
+- `classes/bellaphone.html` : le Bellaphone est arrivé après l'export de dofusclasse. `node tools/build-bellaphone.js` génère sa fiche dans le même format : style, filtres et script du grimoire repris de `classes/forgelance.html`, sorts au niveau max depuis DofusDB (icônes intégrées), sections du haut (Bellaura, taille, sorts par élément, soutien) écrites dans le script. À relancer après une mise à jour des sorts ; les liens précédent/suivant de la Forgelance et du Féca pointent vers lui.
 - `data/combos.json` : 3 combos de sorts par classe (clé = nom de la fiche), affichés par `assets/js/fiches.js` dans une section « Combos » après la première section. Le total de PA est recalculé depuis les cartes du grimoire ; un sort absent de la fiche est ignoré. À vérifier en cas de nouveau sort : pas deux sorts jumeaux (base et variante) dans un même combo, pas plus de lancers que la limite par tour, et un seul sort à effet exclusif (Encouragements et Moqueries Eniripsa, Masques Zobal : le nouveau remplace l'ancien).
 - `palette/` : construire PaletteDofus avec `vite build --base ./` en gardant `public/d3` (les fichiers 3D, environ 700 Mo) : l'aperçu 3D doit marcher sur le site. Vérifier en local que la 3D s'affiche avant de pousser.
 - Retouches faites directement dans le build de `palette/` (à refaire après un nouveau build, ou à reporter dans les sources de PaletteDofus) :
