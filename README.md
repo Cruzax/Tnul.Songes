@@ -27,6 +27,9 @@ souffles.html       Dorigami : solveur des Souffles du Reflet
 machines.html       « Ce qui est » : où se placer pour attirer les petites machines
 boules.html         « Dans la gueule du dragon » : solveur des boules élémentaires (carte d'exemple)
 furye.html          Dofus Turquoise, Furye : planificateur de défense (façon Plantes contre Zombies)
+baleine.html        Ventre de la Baleine : conditions des Krobes et du Protozorreur (data/baleine.json, saisi à la main d'après DofusDB)
+vortex.html         Œil de Vortex : planning des 12 heures, vagues, monstres et boss (data/vortex.json, saisi à la main d'après DofusDB)
+                    style et cartes communs aux deux donjons : assets/css/donjon.css et assets/js/lib/donjon.js
 classes.html        fiches des 19 classes : la fiche s'affiche dans une card pleine hauteur (classes.html#cra)
 palette/            build de Skinoskope (PaletteDofus)
 ```

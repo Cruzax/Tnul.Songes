@@ -1,0 +1,75 @@
+{
+  "mobs": [
+    {
+      "name": "Bacterrib",
+      "image": "assets/images/monsters/3825_Bacterrib.png",
+      "hold": "Restez tous à 6 cases ou plus de lui",
+      "reset": "Quelqu'un est à 5 cases ou moins au début de son tour",
+      "spells": [
+        { "name": "Sécrétion", "icon": 15573, "cast": "6 à 10 PO", "text": "Air, -1 PO et -1 PM" },
+        { "name": "Danse répulsive", "icon": 11794, "cast": "6 à 10 PO en ligne, sans ligne de vue", "text": "Terre, repousse de 2 cases" }
+      ],
+      "tip": "Ses deux sorts commencent à 6 PO : quand le compteur avance, vous êtes à portée. Il raccourcit aussi les effets des persos à 6 cases ou plus."
+    },
+    {
+      "name": "Verminocule",
+      "image": "assets/images/monsters/3824_Verminocule.png",
+      "hold": "Gardez quelqu'un à son contact",
+      "reset": "Personne n'est à son contact au début de son tour",
+      "spells": [
+        { "name": "Gonflement", "icon": 11794, "cast": "Autour de lui", "text": "Eau, attire de 3 cases" },
+        { "name": "Jet d'acide", "icon": 11794, "cast": "Au contact, 2x par tour", "text": "Neutre, son plus gros sort" }
+      ],
+      "tip": "Laissez au contact le perso qui encaisse le mieux le Neutre."
+    },
+    {
+      "name": "Tabacille",
+      "image": "assets/images/monsters/3823_Tabacille.png",
+      "hold": "Ne soignez personne",
+      "reset": "Un perso de l'équipe est soigné",
+      "spells": [
+        { "name": "Échange subtil", "icon": 12476, "cast": "1 à 4 PO en ligne", "text": "Neutre, échange de place avec sa cible" },
+        { "name": "Remontée gastrique", "icon": 15552, "cast": "1 à 2 PO en diagonale", "text": "Eau, -1 tour sur les effets" }
+      ],
+      "tip": "Plus sa cible est basse en PV, plus il tape fort. Il gagne aussi de la Puissance à chaque tour, perdue si le compteur repart à zéro."
+    },
+    {
+      "name": "Virustine",
+      "image": "assets/images/monsters/3826_Virustine.png",
+      "hold": "Ne le déplacez pas et ne lui retirez pas de PM",
+      "reset": "Il est poussé, attiré, porté ou transposé, ou quelqu'un tente un retrait de PM",
+      "spells": [
+        { "name": "Contamination", "icon": 15569, "cast": "Au contact, 2x par tour", "text": "Feu, 20% érosion, tue les invocations" },
+        { "name": "Boulet Viral", "icon": 11794, "cast": "1 à 3 PO en ligne, sans ligne de vue", "text": "Air, selon les PM qui lui restent" }
+      ],
+      "tip": "Bloqué contre un obstacle, il perd des PM à chaque dommage de poussée, sans remise à zéro. Ça l'immobilise et ça affaiblit Boulet Viral."
+    },
+    {
+      "name": "Pataugerme",
+      "image": "assets/images/monsters/3827_Pataugerme.png",
+      "hold": "Tapez-le en Terre, Feu, Eau et Air à chaque tour",
+      "reset": "Il a manqué un élément au tour précédent",
+      "spells": [
+        { "name": "Brûlure d'estomac", "icon": 11794, "cast": "1 à 4 PO", "text": "Neutre, plus chaque élément qu'il a reçu" },
+        { "name": "Attaque souterraine", "icon": 12419, "cast": "1 à 3 PO, 2x par tour", "text": "Terre, -3 PM" }
+      ],
+      "tip": "Chaque élément reçu renforce Brûlure d'estomac : éloignez-vous de lui après l'avoir tapé."
+    }
+  ],
+  "boss": {
+    "name": "Protozorreur",
+    "image": "assets/images/monsters/3828_Protozorreur.png",
+    "steps": [
+      "Quand un perso de l'équipe est attaqué, un glyphe apparaît sous lui.",
+      "Tapez le Protozorreur en étant aligné avec lui : il est attiré vers l'attaquant, une fois par tour.",
+      "Sur le glyphe, il passe en état Infection pour 3 tours et son compteur démarre.",
+      "Remettez-le sur un glyphe avant la fin de l'Infection, jusqu'au 6e tour."
+    ],
+    "reset": "Il n'est plus en Infection à la fin de son tour",
+    "spells": [
+      { "name": "Jet Proto", "icon": 11939, "cast": "1 à 10 PO en ligne, 2x par tour", "text": "Air", "normal": "+5 dégâts de base à chaque lancer", "infected": "Attire de 10 cases" },
+      { "name": "Électrocution", "icon": 694, "cast": "1 à 2 PO, sans ligne de vue", "text": "Feu", "normal": "-6 PM", "infected": "-6 PA" },
+      { "name": "Infection", "icon": 82, "cast": "Autour de lui, relance 3", "text": "Tue les invocations", "normal": "20% érosion, repousse de 3 cases", "infected": "Eau, 50% des PV érodés, attire de 3 cases" }
+    ]
+  }
+}

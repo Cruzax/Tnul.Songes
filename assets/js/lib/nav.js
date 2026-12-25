@@ -25,6 +25,8 @@
         { href: "machines.html", label: "Petites machines", hint: "Où se placer pour frapper", icon: "gear" },
         { href: "boules.html", label: "Boules élémentaires", hint: "Chaque boule sur son glyphe", icon: "orbs" },
         { href: "furye.html", label: "Furye", hint: "Défense façon Plantes contre Zombies", gem: "#3cc8e6" },
+        { href: "baleine.html", label: "Ventre de la Baleine", hint: "Les Krobes et le Protozorreur", icon: "whale" },
+        { href: "vortex.html", label: "Œil de Vortex", hint: "Les 12 heures, vagues et monstres", icon: "clock" },
       ],
     },
     {
@@ -48,6 +50,8 @@
     gear: svg('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'),
     orbs: svg('<circle cx="8" cy="9" r="4"/><circle cx="16.5" cy="8.5" r="3"/><circle cx="12" cy="16" r="4.5"/>'),
     scales: svg('<path d="M12 3v18M7 21h10M4 7h16"/><path d="m6 7-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>'),
+    whale: svg('<path d="M3 12.500c2.500-2.500 7-3 10-1 2 1.300 4 1.500 6 0C19 16 16.500 19 11.500 19 7 19 3 17 3 12.500z"/><path d="M19 11.500c-1.800-.8-2.600-2.300-2.500-4 1.200.2 2 .8 2.500 1.800.5-1 1.300-1.600 2.500-1.800.1 1.700-.7 3.200-2.500 4z"/><path d="M7 14.500h.01"/>'),
+    clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l3.500 2.500"/>'),
     list: svg('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'),
   };
   const gem = (color) => `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.5 20 9l-8 12.5L4 9z" fill="${color}" stroke="rgb(0 0 0 / 0.35)" stroke-width="1"/><path d="M4 9h16M12 2.5 9 9l3 12.5L15 9z" fill="none" stroke="rgb(255 255 255 / 0.45)" stroke-width="0.9"/></svg>`;

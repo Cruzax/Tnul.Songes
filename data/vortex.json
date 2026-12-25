@@ -1,0 +1,106 @@
+{
+  "hours": [
+    { "bonus": "+10% Critique, +200 Do Critiques" },
+    { "bonus": "Intaclable" },
+    { "bonus": "+400 Intelligence" },
+    { "bonus": "+2 PM" },
+    { "bonus": "Subit 30% de dégâts en moins", "avoid": true },
+    { "bonus": "+400 Chance" },
+    { "bonus": "+150 Rés Critiques" },
+    { "bonus": "+4 PA" },
+    { "bonus": "+400 Force" },
+    { "bonus": "Inébranlable" },
+    { "bonus": "+30% Vitalité", "avoid": true },
+    { "bonus": "+400 Agilité" }
+  ],
+  "waves": [
+    ["Vortex", "Ikargn", "Méjaire", "Harpille", "Buboxor", "Brabuzar", "Ikargn", "Harpille"],
+    ["Harpille", "Harpille", "Buboxor", "Brabuzar", "Ikargn", "Harpille", "Ikargn", "Méjaire"],
+    ["Méjaire", "Méjaire", "Harpille", "Brabuzar", "Ikargn", "Buboxor", "Méjaire", "Harpille"],
+    ["Brabuzar", "Brabuzar", "Méjaire", "Ikargn", "Harpille", "Brabuzar", "Buboxor", "Méjaire"],
+    ["Buboxor", "Buboxor", "Brabuzar", "Ikargn", "Méjaire", "Harpille", "Brabuzar", "Méjaire"]
+  ],
+  "mobs": [
+    {
+      "name": "Ikargn",
+      "image": "assets/images/monsters/3834_Ikargn.png",
+      "hold": "Restez à plus de 3 cases de lui",
+      "weak": "Feu (-10%), résiste à l'Air (43%)",
+      "glyph": "+1 PM",
+      "spells": [
+        { "name": "Attraction ailée", "icon": 12640, "cast": "3 cases autour de lui, tous les 3 tours", "text": "Air, attire, -3 PM et Pesanteur" },
+        { "name": "Cercle de feu", "icon": 12775, "cast": "2 cases autour de lui", "text": "Feu, vole 100 Intelligence" },
+        { "name": "Terre mythe", "icon": 12711, "cast": "Au contact, 2x par tour", "text": "Terre, -3 PA" }
+      ],
+      "tip": "Attraction ailée est possible dès le tour 2. Elle vous amène pile dans Cercle de feu."
+    },
+    {
+      "name": "Méjaire",
+      "image": "assets/images/monsters/3836_Méjaire.png",
+      "hold": "Ne finissez pas en ligne à 7 PO ou moins",
+      "weak": "Terre (-10%), résiste à l'Eau (43%)",
+      "glyph": "Soigne 10% des PV max",
+      "spells": [
+        { "name": "Rayonirique", "icon": 15561, "cast": "1 à 3 PO en ligne, 2x par tour", "text": "Eau, Pacifiste 1 tour" },
+        { "name": "Plumière", "icon": 1587, "cast": "3 à 7 PO en ligne, 2x par tour", "text": "Terre, la cible subit 50% de dégâts en plus" },
+        { "name": "Envolupté", "icon": 11794, "cast": "8 à 10 PO, sans ligne de vue, tous les 3 tours", "text": "Échange de place avec un monstre et repousse de 2 cases" }
+      ],
+      "tip": "Le Pacifiste coupe un perso de ses dégâts pendant un tour : gênant s'il devait tuer à une heure précise."
+    },
+    {
+      "name": "Harpille",
+      "image": "assets/images/monsters/3837_Harpille.png",
+      "hold": "Enlevez ses effets entre alliés",
+      "weak": "Neutre (-10%), résiste au Feu (43%)",
+      "glyph": "+200 Puissance",
+      "spells": [
+        { "name": "Tirs optiques", "icon": 15578, "cast": "1 à 5 PO en diagonale, 2x par tour", "text": "Neutre, le prochain coup reçu fait double" },
+        { "name": "Superfidie", "icon": 12716, "cast": "1 à 7 PO en ligne", "text": "Feu, -4 PM" },
+        { "name": "Petit poison", "icon": 15552, "cast": "Toute la carte, tous les 3 tours", "text": "Poison Eau au début du tour" }
+      ],
+      "tip": "Déplacer la cible enlève le retrait de PM, la soigner enlève le poison, et le moindre coup consomme les dégâts doublés."
+    },
+    {
+      "name": "Buboxor",
+      "image": "assets/images/monsters/3838_Buboxor.png",
+      "hold": "Tapez-le au corps à corps",
+      "weak": "Air (-10%), résiste à la Terre (43%)",
+      "glyph": "50% de dégâts subis en moins",
+      "spells": [
+        { "name": "Bouclier absorbant", "icon": 1595, "cast": "Sur lui, tous les 3 tours", "text": "+100 Puissance et +1 PM par coup reçu à distance" },
+        { "name": "Feinterception", "icon": 15501, "cast": "Au contact, 2x par tour", "text": "Vol de vie Air, taper sa cible soigne de 50% des dégâts" },
+        { "name": "Hoxor", "icon": 11885, "cast": "1 à 3 PO en ligne, sans ligne de vue", "text": "Eau, vole 2 PM" }
+      ],
+      "tip": "De loin, il gagne en dégâts et en PM à chaque coup : achevez-le vite ou allez au contact."
+    },
+    {
+      "name": "Brabuzar",
+      "image": "assets/images/monsters/3839_Brabuzar.png",
+      "hold": "Ne restez pas devant un obstacle",
+      "weak": "Eau (-10%), résiste au Neutre (43%)",
+      "glyph": "+200 Do Poussée",
+      "spells": [
+        { "name": "Mise en situation", "icon": 12434, "cast": "1 à 3 PO en ligne, 2x par tour", "text": "Attire les monstres sur la cible, puis la repousse de 4 cases" },
+        { "name": "Décollage", "icon": 12640, "cast": "Toute la carte, tous les 3 tours", "text": "-300 Rés Poussée pour toute l'équipe" },
+        { "name": "Neutralisation", "icon": 12419, "cast": "1 à 3 PO en ligne, 2x par tour", "text": "Neutre, téléporte la cible de l'autre côté de lui" }
+      ],
+      "tip": "Il gagne 200 Do Poussée quand il repousse, et se soigne sur vos dommages de poussée pendant Décollage."
+    }
+  ],
+  "boss": {
+    "image": "assets/images/monsters/3835_Vortex.png",
+    "steps": [
+      "Il devient attaquable quand il n'a plus aucun monstre avec lui. Le jeu indique aussi un délai de 25 tours.",
+      "Tout le monde revient à sa case de départ et son tour est annulé : profitez-en pour vous booster.",
+      "Il garde le bonus de chaque heure à laquelle vous avez tué, une fois par heure.",
+      "Retirez-lui ses PM et restez hors de sa ligne : il n'atteint presque plus personne."
+    ],
+    "spells": [
+      { "name": "En temps et en heure", "icon": 12312, "cast": "Dès le tour 2, chaque tour", "phase1": "Gros dégâts Terre et 20% érosion sur les lignes de l'Auroraire", "phase2": "Pareil" },
+      { "name": "Heurage", "icon": 1613, "cast": "Tours 4, 7, 10…", "phase1": "Donne à tous les monstres le bonus de l'heure en cours", "phase2": "Se téléporte au contact de l'Auroraire" },
+      { "name": "Contamination zombie", "icon": 15574, "cast": "Sur un monstre ressuscité, en ligne de vue", "phase1": "Insoignable à 2 cases autour du monstre", "phase2": "Plus de cible" },
+      { "name": "Heuristique", "icon": 15578, "cast": "1 à 8 PO en ligne, sans ligne de vue", "phase1": "Pas à craindre", "phase2": "Air et Feu, -2 tours sur les effets, Pacifiste 1 tour" },
+      { "name": "Morfaille", "icon": 11838, "cast": "1 à 4 PO", "phase1": "Pas à craindre", "phase2": "Téléporte à la position précédente, puis Neutre et Eau en zone de 2 cases" }
+    ]
+  }
+}
